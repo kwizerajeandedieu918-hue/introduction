@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Automation Project</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #263445;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #123c69;
+            color: white;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background: #0b2948;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #00bcd4;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: #123c69;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: #1e88e5;
+            margin: 15px 0 8px;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+        }
+
+        .project-card {
+            background: #eaf4ff;
+            border-left: 5px solid #1e88e5;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 7px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #123c69;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        .code {
+            background: #17212f;
+            color: #8ee7b5;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin-top: 10px;
+            white-space: pre;
+        }
+
+        footer {
+            background: #123c69;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 23px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            table {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SMART HOME AUTOMATION SYSTEM</h1>
+    <p>Using ESP32 Microcontroller</p>
+    <p>Temperature Monitoring | Automatic Door | Automatic Lighting</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#objectives">Objectives</a>
+    <a href="#components">Components</a>
+    <a href="#temperature">Temperature</a>
+    <a href="#door">Automatic Door</a>
+    <a href="#lighting">Lighting</a>
+    <a href="#working">Working Principle</a>
+</nav>
+
+<div class="container">
+
+    <!-- ABOUT PROJECT -->
+    <section class="section" id="about">
+        <h2>1. About the Project</h2>
+
+        <p>
+            The Smart Home Automation System is an electronic
+            project designed to improve comfort, security and
+            energy efficiency in homes using modern technology.
+        </p>
+
+        <p>
+            The system uses an ESP32 microcontroller to monitor
+            temperature, control an automatic door and manage
+            household lighting.
+        </p>
+
+        <p>
+            Sensors collect information from the environment
+            and send it to the ESP32, which processes the
+            information and controls different devices
+            automatically.
+        </p>
+    </section>
+
+    <!-- OBJECTIVES -->
+    <section class="section" id="objectives">
+        <h2>2. Project Objectives</h2>
+
+        <ul>
+            <li>To monitor room temperature automatically.</li>
+            <li>To control a fan according to temperature.</li>
+            <li>To open and close a door automatically.</li>
+            <li>To control lighting according to light intensity.</li>
+            <li>To reduce unnecessary electricity consumption.</li>
+            <li>To improve comfort and security in homes.</li>
+        </ul>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section class="section" id="components">
+        <h2>3. Components Required</h2>
+
+        <table>
+            <tr>
+                <th>Component</th>
+                <th>Function</th>
+            </tr>
+
+            <tr>
+                <td>ESP32</td>
+                <td>Main controller of the entire system.</td>
+            </tr>
+
+            <tr>
+                <td>DHT11 / DHT22</td>
+                <td>Measures temperature and humidity.</td>
+            </tr>
+
+            <tr>
+                <td>PIR Sensor</td>
+                <td>Detects human movement.</td>
+            </tr>
+
+            <tr>
+                <td>Servo Motor</td>
+                <td>Opens and closes the automatic door.</td>
+            </tr>
+
+            <tr>
+                <td>LDR Sensor</td>
+                <td>Detects light intensity.</td>
+            </tr>
+
+            <tr>
+                <td>Relay Module</td>
+                <td>Controls electrical appliances.</td>
+            </tr>
+
+            <tr>
+                <td>DC Fan</td>
+                <td>Cools the room.</td>
+            </tr>
+
+            <tr>
+                <td>LED / Bulb</td>
+                <td>Provides lighting.</td>
+            </tr>
+
+            <tr>
+                <td>Jumper Wires</td>
+                <td>Connects electronic components.</td>
+            </tr>
+
+            <tr>
+                <td>Breadboard</td>
+                <td>Supports circuit connections.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- TEMPERATURE -->
+    <section class="section" id="temperature">
+        <h2>4. Temperature Monitoring System</h2>
+
+        <p>
+            This section uses a DHT11 or DHT22 temperature sensor
+            to measure the temperature inside the house.
+        </p>
+
+        <div class="project-card">
+            <h3>How It Works</h3>
+
+            <ol>
+                <li>The DHT11 sensor measures room temperature.</li>
+                <li>The ESP32 receives temperature information.</li>
+                <li>When temperature reaches 30°C, the fan turns ON.</li>
+                <li>When temperature falls below 30°C, the fan turns OFF.</li>
+            </ol>
+        </div>
+
+        <h3>Example Arduino Code</h3>
+
+        <div class="code">if (temperature >= 30) {
+    digitalWrite(fan, HIGH);
+}
+else {
+    digitalWrite(fan, LOW);
+}</div>
+
+        <p>
+            <b>Note:</b> The temperature threshold can be
+            adjusted depending on the user's requirements.
+        </p>
+    </section>
+
+    <!-- AUTOMATIC DOOR -->
+    <section class="section" id="door">
+        <h2>5. Automatic Door System</h2>
+
+        <p>
+            The automatic door system uses a PIR motion sensor
+            and a servo motor to open and close the door
+            automatically when a person approaches.
+        </p>
+
+        <div class="project-card">
+            <h3>How It Works</h3>
+
+            <ol>
+                <li>The PIR sensor detects human movement.</li>
+                <li>The sensor sends a signal to the ESP32.</li>
+                <li>The ESP32 commands the servo motor.</li>
+                <li>The servo motor opens the door.</li>
+                <li>After a few seconds, the door closes.</li>
+            </ol>
+        </div>
+
+        <h3>Example Arduino Code</h3>
+
+        <div class="code">if (digitalRead(sensor) == HIGH) {
+    door.write(90);
+    delay(3000);
+}
+else {
+    door.write(0);
+}</div>
+
+        <p>
+            The servo motor uses 90 degrees as the open
+            position and 0 degrees as the closed position.
+        </p>
+    </section>
+
+    <!-- AUTOMATIC LIGHTING -->
+    <section class="section" id="lighting">
+        <h2>6. Automatic Lighting System</h2>
+
+        <p>
+            This system uses an LDR (Light Dependent Resistor)
+            to detect the amount of light in the environment.
+            It automatically controls household lighting.
+        </p>
+
+        <div class="project-card">
+            <h3>How It Works</h3>
+
+            <ol>
+                <li>The LDR detects the surrounding light intensity.</li>
+                <li>The ESP32 reads the sensor value.</li>
+                <li>During darkness, the light switches ON.</li>
+                <li>During daytime, the light switches OFF.</li>
+            </ol>
+        </div>
+
+        <h3>Example Arduino Code</h3>
+
+        <div class="code">if (analogRead(LDR) < 1500) {
+    digitalWrite(light, HIGH);
+}
+else {
+    digitalWrite(light, LOW);
+}</div>
+
+        <p>
+            The value 1500 is an example threshold.
+            It should be calibrated according to the LDR circuit.
+        </p>
+    </section>
+
+    <!-- WORKING PRINCIPLE -->
+    <section class="section" id="working">
+        <h2>7. General Working Principle</h2>
+
+        <p>
+            The ESP32 is the main controller of the project.
+            It receives information from different sensors
+            and controls the connected devices according
+            to the programmed instructions.
+        </p>
+
+        <ol>
+            <li>Sensors collect information from the environment.</li>
+            <li>The ESP32 processes the collected information.</li>
+            <li>The ESP32 makes decisions based on the program.</li>
+            <li>The fan, door and lighting respond automatically.</li>
+        </ol>
+
+        <div class="project-card">
+            <h3>Expected Results</h3>
+
+            <ul>
+                <li>Automatic temperature monitoring and cooling.</li>
+                <li>Automatic opening and closing of the door.</li>
+                <li>Automatic lighting based on environmental light.</li>
+                <li>Improved home comfort and energy efficiency.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section class="section">
+        <h2>8. Conclusion</h2>
+
+        <p>
+            The Smart Home Automation System using ESP32
+            provides a modern solution for controlling
+            important household operations.
+        </p>
+
+        <p>
+            By combining temperature monitoring, automatic
+            door control and automatic lighting, the project
+            improves convenience, reduces unnecessary energy
+            consumption and demonstrates the application
+            of Internet of Things (IoT) technology.
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    <h3>SMART HOME AUTOMATION SYSTEM</h3>
+    <p>Designed Using ESP32 and IoT Technology</p>
+    <p>&copy; 2026 Smart Home Project</p>
+</footer>
+
+</body>
+</html>
